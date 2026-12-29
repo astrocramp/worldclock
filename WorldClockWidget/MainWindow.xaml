@@ -184,6 +184,14 @@
                 <Grid x:Name="HourGrid"/>
             </ScrollViewer>
         </Grid>
+
+        <!-- Subtle build info, floating in the corner so you can confirm a
+             rebuild actually picked up the latest changes at a glance. -->
+        <TextBlock x:Name="BuildInfoLabel"
+                   Grid.RowSpan="3"
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                   Margin="0,0,6,2" FontSize="10" Foreground="#B0B0B0"
+                   IsHitTestVisible="False"/>
         </Grid>
     </Border>
 </Window>

@@ -8,12 +8,12 @@
         MinWidth="480" MinHeight="220"
         WindowStyle="None"
         ResizeMode="CanResize"
-        AllowsTransparency="False"
-        Background="#FFF3F3F3">
+        AllowsTransparency="True"
+        Background="Transparent">
 
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="0"
-                             ResizeBorderThickness="6"
+                             ResizeBorderThickness="14"
                              GlassFrameThickness="0"
                              CornerRadius="0"
                              UseAeroCaptionButtons="False"/>
@@ -120,7 +120,14 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <!-- Margin here leaves room for the shadow to render outside the visible
+         card; the window itself is transparent so only this Border is seen. -->
+    <Border Margin="14" Background="#FFF3F3F3">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" Direction="270" ShadowDepth="5" BlurRadius="22" Opacity="0.55"/>
+        </Border.Effect>
+
+        <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="40"/>
             <RowDefinition Height="Auto"/>
@@ -130,7 +137,7 @@
         <!-- Custom draggable title bar (the window has no native chrome). -->
         <Grid Grid.Row="0" Background="#FFF3F3F3" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                <TextBlock Text="🌐" FontSize="15" Margin="0,0,6,0"/>
+                <Image Source="Assets/AppIcon.ico" Width="16" Height="16" Margin="0,0,6,0"/>
                 <TextBlock Text="World Clock" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -177,5 +184,14 @@
                 <Grid x:Name="HourGrid"/>
             </ScrollViewer>
         </Grid>
-    </Grid>
+
+        <!-- Subtle build info, floating in the corner so you can confirm a
+             rebuild actually picked up the latest changes at a glance. -->
+        <TextBlock x:Name="BuildInfoLabel"
+                   Grid.RowSpan="3"
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                   Margin="0,0,6,2" FontSize="10" Foreground="#B0B0B0"
+                   IsHitTestVisible="False"/>
+        </Grid>
+    </Border>
 </Window>

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -59,12 +60,27 @@ public partial class MainWindow : Window
         }
 
         SizeWindowToRows();
+        ShowBuildInfo();
 
         Loaded += (_, _) => GoToToday();
 
         _liveClockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
         _liveClockTimer.Tick += (_, _) => RefreshLiveClock();
         _liveClockTimer.Start();
+    }
+
+    // Shows the actual compiled file's build time (not just the version number,
+    // which doesn't change on every small edit) so a rebuild's freshness is
+    // visible at a glance instead of having to guess.
+    private void ShowBuildInfo()
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var version = assembly.GetName().Version;
+        var versionText = version != null ? $"v{version.Major}.{version.Minor}.{version.Build}" : "v?";
+        var builtAt = File.GetLastWriteTime(assembly.Location);
+
+        BuildInfoLabel.Text = $"{versionText} · built {builtAt:MMM d, h:mm tt}";
+        BuildInfoLabel.ToolTip = $"Built {builtAt:dddd, MMMM d, yyyy h:mm:ss tt}";
     }
 
     // Column 0 tracks the real current hour while viewing today, so the whole
@@ -92,9 +108,10 @@ public partial class MainWindow : Window
         const double ToolbarRowHeight = 70;
         const double GridAreaMargin = 12;
         const double ScrollBarAllowance = 18;
+        const double ShadowMargin = 28; // 14px on top and bottom, left outside the visible card
 
         var desiredHeight = TitleBarHeight + ToolbarRowHeight + GridAreaMargin
-            + (_rows.Count * RowHeight) + ScrollBarAllowance;
+            + (_rows.Count * RowHeight) + ScrollBarAllowance + ShadowMargin;
 
         var maxHeight = Math.Max(MinHeight, SystemParameters.WorkArea.Height - 40);
         Height = Math.Clamp(desiredHeight, MinHeight, maxHeight);

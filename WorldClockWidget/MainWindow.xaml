@@ -130,7 +130,7 @@
         <!-- Custom draggable title bar (the window has no native chrome). -->
         <Grid Grid.Row="0" Background="#FFF3F3F3" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                <TextBlock Text="🌐" FontSize="15" Margin="0,0,6,0"/>
+                <Image Source="Assets/AppIcon.ico" Width="16" Height="16" Margin="0,0,6,0"/>
                 <TextBlock Text="World Clock" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

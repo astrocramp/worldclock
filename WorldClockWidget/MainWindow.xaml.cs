@@ -72,15 +72,30 @@ public partial class MainWindow : Window
     // Shows the actual compiled file's build time (not just the version number,
     // which doesn't change on every small edit) so a rebuild's freshness is
     // visible at a glance instead of having to guess.
+    //
+    // Assembly.Location is empty for a single-file-published exe (the assembly
+    // is bundled inside it, not a standalone file on disk), so fall back to the
+    // running process's own executable path, which always exists either way.
     private void ShowBuildInfo()
     {
         var assembly = Assembly.GetExecutingAssembly();
         var version = assembly.GetName().Version;
         var versionText = version != null ? $"v{version.Major}.{version.Minor}.{version.Build}" : "v?";
-        var builtAt = File.GetLastWriteTime(assembly.Location);
 
-        BuildInfoLabel.Text = $"{versionText} · built {builtAt:MMM d, h:mm tt}";
-        BuildInfoLabel.ToolTip = $"Built {builtAt:dddd, MMMM d, yyyy h:mm:ss tt}";
+        var exePath = string.IsNullOrEmpty(assembly.Location)
+            ? Process.GetCurrentProcess().MainModule?.FileName
+            : assembly.Location;
+
+        if (!string.IsNullOrEmpty(exePath) && File.Exists(exePath))
+        {
+            var builtAt = File.GetLastWriteTime(exePath);
+            BuildInfoLabel.Text = $"{versionText} · built {builtAt:MMM d, h:mm tt}";
+            BuildInfoLabel.ToolTip = $"Built {builtAt:dddd, MMMM d, yyyy h:mm:ss tt}";
+        }
+        else
+        {
+            BuildInfoLabel.Text = versionText;
+        }
     }
 
     // Column 0 tracks the real current hour while viewing today, so the whole

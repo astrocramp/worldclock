@@ -92,9 +92,10 @@ public partial class MainWindow : Window
         const double ToolbarRowHeight = 70;
         const double GridAreaMargin = 12;
         const double ScrollBarAllowance = 18;
+        const double ShadowMargin = 28; // 14px on top and bottom, left outside the visible card
 
         var desiredHeight = TitleBarHeight + ToolbarRowHeight + GridAreaMargin
-            + (_rows.Count * RowHeight) + ScrollBarAllowance;
+            + (_rows.Count * RowHeight) + ScrollBarAllowance + ShadowMargin;
 
         var maxHeight = Math.Max(MinHeight, SystemParameters.WorkArea.Height - 40);
         Height = Math.Clamp(desiredHeight, MinHeight, maxHeight);
